@@ -2,8 +2,6 @@ import type { CardType, FsrsLearningState, FsrsRating, IanaTimeZone, Kanji, Resu
 import type { QueryStore } from "./query.types";
 /** Fixed UTF-8 byte cap for each `review-pile-add` word. Not a `me()` policy field. */
 export declare const REVIEW_PILE_ADD_WORD_MAX_UTF8_BYTES = 102;
-/** Number of finite weights in the FSRS-7 review settings vector. */
-export declare const FSRS_MODEL_WEIGHT_COUNT = 34;
 export type ReviewError = StudyError | {
     code: "pile_item_exists";
     kanji: Kanji;

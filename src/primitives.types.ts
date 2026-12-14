@@ -42,7 +42,7 @@ export type ReviewSettings = {
   enableFuzz: boolean;
   learningStepsMinutes: number[];
   relearningStepsMinutes: number[];
-  /** Exactly FSRS_MODEL_WEIGHT_COUNT finite FSRS-7 parameters. */
+  /** Finite FSRS-7 parameters matching the length of the default weights. */
   modelWeights: number[];
 };
 
