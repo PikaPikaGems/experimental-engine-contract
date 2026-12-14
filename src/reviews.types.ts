@@ -16,6 +16,9 @@ import type { QueryStore } from "./query.types";
 /** Fixed UTF-8 byte cap for each `review-pile-add` word. Not a `me()` policy field. */
 export const REVIEW_PILE_ADD_WORD_MAX_UTF8_BYTES = 102;
 
+/** Number of finite weights in the FSRS-7 review settings vector. */
+export const FSRS_MODEL_WEIGHT_COUNT = 34;
+
 export type ReviewError =
   | StudyError
   | {
@@ -35,9 +38,12 @@ export type CardProgress = {
   firstReviewedAt?: UTCTimestamp;
   ratingsSummary?: ReviewSummary;
   dueAt: UTCTimestamp;
+  /** Days to 90% recall (S90), or zero before the first grade. */
   stability: number;
   difficulty: number;
+  /** Fractional days between the two most recent reviews. */
   elapsedDays: number;
+  /** Fractional days until due, including learning steps. */
   scheduledDays: number;
   learningState: FsrsLearningState;
   lastReviewedAt?: UTCTimestamp;
