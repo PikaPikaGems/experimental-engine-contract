@@ -29,11 +29,9 @@ export type ReviewSummary = {
     easy?: number;
 };
 /**
- * Scheduling settings. Client (ts-fsrs) and backend (py-fsrs) must produce
- * identical schedules from these, so every field has one meaning on both sides:
+ * Scheduling settings shared by the client and backend.
  *
- * - `enableFuzz`: both sides disable their library's fuzz and apply the shared
- *   deterministic fuzz described in ENGINE.md ("How Enable Fuzz works").
+ * - Both sides use the grade operation ID for deterministic fuzz.
  * - Step arrays are always present; an empty array means no steps. Each array
  *   has at most 10 entries, and each step is a whole number from 1 through
  *   1439 minutes. There is no separate short-term switch: a host toggle for
@@ -46,6 +44,8 @@ export type ReviewSettings = {
     enableFuzz: boolean;
     learningStepsMinutes: number[];
     relearningStepsMinutes: number[];
+    /** Let FSRS extend configured learning and relearning steps. Defaults to false. */
+    allowModelOverride?: boolean;
     modelWeights: number[];
 };
 export type StudyError = {
