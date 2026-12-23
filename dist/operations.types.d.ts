@@ -17,6 +17,7 @@ export type BookmarkSaveOperation = OperationMetadata & {
 };
 export type ReviewSettingsUpdateOperation = OperationMetadata & {
     type: "review-settings-update";
+    schemaVersion: number;
     settings: ReviewSettings;
 };
 export type ReviewPileAddOperation = OperationMetadata & {
